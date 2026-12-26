@@ -66,11 +66,6 @@ curl http://localhost:3000/api/v1/surahs/1
 }
 ```
 
-لو طلبت سورة مش موجودة، الرد هيكون خطأ واضح:
-
-```json
-{ "error": "Surah not found: 115 (valid range 1-114)" }
-```
 ## النشر
 
 النسخة الثابتة (Static) منشورة على GitHub Pages من مجلد `docs/`.
