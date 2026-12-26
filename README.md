@@ -1,52 +1,90 @@
 # Shahat Quran API
 
-API صغير على الويب فيه سور القرآن الكريم كاملة بصوت الشيخ الشحات محمد أنور
-(رواية حفص عن عاصم). الهدف منه أن أي تطبيق أو موقع يقدر يجيب أسماء السور
-ورابط صوت كل سورة من مكان واحد، من غير ما ينسخ البيانات عنده.
+**Shahat Quran API** is a lightweight, versioned RESTful API providing structured access to the complete Holy Quran recitations of **Sheikh Al-Shahat Muhammad Anwar**, in the narration of Hafs 'an Asim (رواية حفص عن عاصم).
 
-هذا المشروع صدقة جارية.
-## API
+The API is designed to facilitate seamless integration of Quranic audio resources into websites, mobile applications, and other software solutions. It provides centralized access to Surah metadata, recitation information, and direct audio links through standardized JSON endpoints.
+
+The project aims to make authentic Quranic recitations more accessible to developers and digital platforms through a simple, reliable, and reusable interface.
+
+**This project is dedicated as Sadaqah Jariyah (صدقة جارية), seeking ongoing reward through facilitating access to the Holy Quran.**
+
+---
+
+## API Base URL
+
+**Production:**
 
 https://abdelmaksoud-ph.github.io/Shahat-Quran-API/
 
-```text
-/api/v1/index.json              معلومات عن الـAPI
-/api/v1/reciter.json            معلومات القارئ
-/api/v1/surahs.json             كل السور الـ114 مع روابط الصوت
-/api/v1/surahs/<id>.json        سورة واحدة (id من 1 إلى 114)
-/api/v1/surahs/<id>-audio.html  صفحة تنقل لملف الصوت
+## API Reference
+
+| Endpoint | Description |
+|---|---|
+| `/api/v1/index.json` | General API metadata and information |
+| `/api/v1/reciter.json` | Reciter profile and related information |
+| `/api/v1/surahs.json` | Complete collection of all 114 Surahs, including audio resources |
+| `/api/v1/surahs/{id}.json` | Detailed information for a specific Surah (ID: 1–114) |
+| `/api/v1/surahs/{id}-audio.html` | HTML redirect page for the corresponding audio recording |
+
+## Features
+
+- **Complete Quranic Collection:** Structured metadata for all 114 Surahs.
+- **Authentic Recitation:** Audio recordings of Sheikh Al-Shahat Muhammad Anwar.
+- **Hafs 'an Asim Narration:** Consistent recitation source.
+- **Multiple Audio Sources:** Primary and alternative audio URLs to improve resource accessibility.
+- **RESTful Architecture:** Organized, predictable, and versioned API endpoints.
+- **JSON Responses:** Standardized data structures for straightforward integration.
+- **Cross-Origin Resource Sharing (CORS):** Configured to allow requests from external websites and applications.
+- **Lightweight Implementation:** Built with native Node.js modules without external runtime dependencies.
+- **Static Deployment:** Compatible with GitHub Pages through pre-generated JSON resources.
+
+## Local Development
+
+### Requirements
+
+- Node.js 18 or later.
+- No external runtime dependencies.
+
+### Installation and Execution
+
+Clone the repository:
+
+```bash
+git clone https://github.com/abdelmaksoud-ph/Shahat-Quran-API.git
+cd Shahat-Quran-API
 ```
 
-## تشغيل الـAPI على جهازك
-
-المشروع لا يحتاج أي مكتبات خارجية. يكفي Node.js نسخة 18 أو أحدث:
+Start the local server:
 
 ```bash
 node server.js
-# Shahat Quran API listening on http://localhost:3000
 ```
 
-يمكن تغيير المنفذ بمتغير `PORT`.
+The API will be available at:
 
-## الـEndpoints
+```text
+http://localhost:3000
+```
 
-| المسار | ماذا يرجع؟ |
-|---|---|
-| `GET /` | معلومات عن الـAPI |
-| `GET /health` | `{ "ok": true, "time": "..." }` |
-| `GET /api/v1/reciter` | معلومات الشيخ |
-| `GET /api/v1/surahs` | كل السور مع روابط الصوت |
-| `GET /api/v1/surahs/:id` | سورة واحدة |
-| `GET /api/v1/surahs/:id/audio` | إعادة توجيه لملف الصوت الأسرع |
+The default port can be customized using the `PORT` environment variable.
 
-كل الردود JSON، وفيها `Access-Control-Allow-Origin: *` عشان أي موقع
-يقدر يستخدمها من المتصفح مباشرة.
+## API Usage
 
-المثال:
+### Retrieve a Specific Surah
+
+**Request:**
+
+```http
+GET /api/v1/surahs/1
+```
+
+**Example using cURL:**
 
 ```bash
 curl http://localhost:3000/api/v1/surahs/1
 ```
+
+**Response:**
 
 ```json
 {
@@ -66,28 +104,71 @@ curl http://localhost:3000/api/v1/surahs/1
 }
 ```
 
-## النشر
+## Available Endpoints
 
-النسخة الثابتة (Static) منشورة على GitHub Pages من مجلد `docs/`.
-لتحديثها بعد أي تعديل في البيانات:
+The Node.js server exposes the following HTTP endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/` | API information and overview |
+| `GET` | `/health` | Server health status |
+| `GET` | `/api/v1/reciter` | Reciter information |
+| `GET` | `/api/v1/surahs` | Complete Surah collection |
+| `GET` | `/api/v1/surahs/:id` | Retrieve an individual Surah |
+| `GET` | `/api/v1/surahs/:id/audio` | Redirect to the selected audio source |
+
+All API responses are provided in JSON format, with CORS headers configured to support cross-origin requests.
+
+## Deployment
+### Node.js Hosting
+
+The dynamic server implementation (`server.js`) can be deployed to any hosting environment supporting Node.js 18 or later.
+
+Start command:
 
 ```bash
-npm run generate
-npm run static
-git add -A && git commit -m "update data" && git push
+node server.js
 ```
 
-والنسخة اللي شغالة بـ Node (`server.js`) تنفع تتنشر على أي خدمة استضافة
-تدعم Node؛ أمر التشغيل هو `node server.js` ووقت البناء فاضي.
+No separate build process is required for the Node.js server.
 
-## بنية المشروع
+## Project Structure
 
 ```text
-server.js                  كود الـAPI (Node.js فقط، بدون مكتبات)
-data/
-  seed.json                أسماء السور وعدد الآيات ونوعها
-  surahs.json              البيانات النهائية مع روابط الصوت
-scripts/
-  generate-data.js         يبني surahs.json من seed.json
-  generate-static.js       يبني نسخة GitHub Pages في docs/
+Shahat-Quran-API/
+│
+├── server.js
+│
+├── data/
+│   ├── seed.json
+│   └── surahs.json
+│
+├── scripts/
+│   ├── generate-data.js
+│   └── generate-static.js
+│
+└── docs/
+    └── api/
+        └── v1/
 ```
+
+| File | Responsibility |
+|---|---|
+| `server.js` | Node.js HTTP server and API request handling |
+| `data/seed.json` | Source dataset containing Surah metadata |
+| `data/surahs.json` | Generated dataset containing complete Surah information and audio links |
+| `scripts/generate-data.js` | Generates the consolidated Surah dataset |
+| `scripts/generate-static.js` | Generates static API resources for GitHub Pages |
+| `docs/` | Static deployment directory |
+
+## License & Attribution
+
+This project is intended to facilitate access to Quranic recitation resources for educational, personal, and software development purposes.
+
+Audio resources are hosted by their respective third-party providers. Their availability and usage remain subject to the providers' terms and applicable rights.
+
+---
+
+**Developed with the intention of making the Holy Quran more accessible.**
+
+*صدقة جارية، نسأل الله القبول والنفع.*
