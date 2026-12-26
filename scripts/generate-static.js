@@ -61,6 +61,7 @@ write('index.html',
 </head><body>
 <h1>Shahat Quran API</h1>
 <p>القرآن الكريم بصوت الشيخ الشحات محمد أنور — رواية حفص عن عاصم</p>
+<p>هذا الـAPI صدقة جارية — الاستخدام مجاني للجميع.</p>
 <ul>
 <li><a href="api/v1/index.json">api/v1/index.json</a></li>
 <li><a href="api/v1/reciter.json">api/v1/reciter.json</a></li>

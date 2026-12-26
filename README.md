@@ -1,42 +1,50 @@
 # Shahat Quran API
 
-REST API for the complete Quran recitation of **Sheikh Al-Shahat Muhammad Anwar**
-(الشحات محمد أنور) — رواية حفص عن عاصم، المصحف المرتل.
+API صغير على الويب فيه سور القرآن الكريم كاملة بصوت الشيخ الشحات محمد أنور
+(رواية حفص عن عاصم). الهدف منه أن أي تطبيق أو موقع يقدر يجيب أسماء السور
+ورابط صوت كل سورة من مكان واحد، من غير ما ينسخ البيانات عنده.
 
-Zero dependencies: plain Node.js (>= 18) HTTP server. No `npm install` needed.
+هذا المشروع صدقة جارية — الاستخدام مجاني للجميع، بدون مفاتيح API،
+وبدون الحاجة لذكر المصدر.
 
-## Audio sources
+## النسخة المنشورة (GitHub Pages)
 
-Every surah has the same recordings from three sources, fastest first:
+https://abdelmaksoud-ph.github.io/Shahat-Quran-API/
 
-1. **Primary:** Way2Quran CDN (`media.way2quran.com`, Cloudflare)
-2. **Fallback 1:** Archive.org item direct server
-3. **Fallback 2:** Archive.org canonical download URL (survives server moves)
+```text
+/api/v1/index.json              معلومات عن الـAPI
+/api/v1/reciter.json            معلومات القارئ
+/api/v1/surahs.json             كل السور الـ114 مع روابط الصوت
+/api/v1/surahs/<id>.json        سورة واحدة (id من 1 إلى 114)
+/api/v1/surahs/<id>-audio.html  صفحة تنقل لملف الصوت
+```
 
-## Run locally
+## تشغيل الـAPI على جهازك
+
+المشروع لا يحتاج أي مكتبات خارجية. يكفي Node.js نسخة 18 أو أحدث:
 
 ```bash
-node scripts/generate-data.js   # regenerate data/surahs.json from data/seed.json
-npm start                       # or: node server.js
+node server.js
 # Shahat Quran API listening on http://localhost:3000
 ```
 
-Port can be set with the `PORT` environment variable.
+يمكن تغيير المنفذ بمتغير `PORT`.
 
-## Endpoints
+## الـEndpoints
 
-| Endpoint | Description |
+| المسار | ماذا يرجع؟ |
 |---|---|
-| `GET /` | API info + endpoint list |
+| `GET /` | معلومات عن الـAPI |
 | `GET /health` | `{ "ok": true, "time": "..." }` |
-| `GET /api/v1/reciter` | Reciter metadata |
-| `GET /api/v1/surahs` | All 114 surahs with audio URLs |
-| `GET /api/v1/surahs/:id` | One surah (`:id` = 1–114) |
-| `GET /api/v1/surahs/:id/audio` | `302` redirect to the fastest audio file (`?source=archive` or `?source=canonical` for fallbacks) |
+| `GET /api/v1/reciter` | معلومات الشيخ |
+| `GET /api/v1/surahs` | كل السور مع روابط الصوت |
+| `GET /api/v1/surahs/:id` | سورة واحدة |
+| `GET /api/v1/surahs/:id/audio` | إعادة توجيه لملف الصوت الأسرع |
 
-All responses are JSON with `Access-Control-Allow-Origin: *` (CORS enabled) and cache headers.
+كل الردود JSON، وفيها `Access-Control-Allow-Origin: *` عشان أي موقع
+يقدر يستخدمها من المتصفح مباشرة.
 
-### Example
+المثال:
 
 ```bash
 curl http://localhost:3000/api/v1/surahs/1
@@ -60,48 +68,44 @@ curl http://localhost:3000/api/v1/surahs/1
 }
 ```
 
-### Errors
+لو طلبت سورة مش موجودة، الرد هيكون خطأ واضح:
 
 ```json
 { "error": "Surah not found: 115 (valid range 1-114)" }
 ```
 
-## Deploy on GitHub Pages (live, free)
+## روابط الصوت
 
-A static mirror of this API is deployed with GitHub Pages from the `docs/` folder:
+نفس التسجيلات موجودة من ثلاثة مصادر، بنفس الترتيب ده في كل سورة:
 
-**Base URL:** https://abdelmaksoud-ph.github.io/Shahat-Quran-API/
+1. سيرفر Way2Quran (الأسرع)
+2. سيرفر مكتبة Internet Archive المباشر
+3. رابط Internet Archive الرسمي
 
-| URL | Mirrors |
-|---|---|
-| `/api/v1/index.json` | `GET /api/v1` |
-| `/api/v1/reciter.json` | `GET /api/v1/reciter` |
-| `/api/v1/surahs.json` | `GET /api/v1/surahs` |
-| `/api/v1/surahs/<id>.json` | `GET /api/v1/surahs/:id` |
-| `/api/v1/surahs/<id>-audio.html` | `GET /api/v1/surahs/:id/audio` (redirect page) |
+## النشر
 
-Regenerate + redeploy: run `npm run generate && npm run static`, then commit & push — Pages rebuilds automatically.
+النسخة الثابتة (Static) منشورة على GitHub Pages من مجلد `docs/`.
+لتحديثها بعد أي تعديل في البيانات:
 
-## Deploy the Node server (optional)
-
-Any Node host works — no build step, no dependencies:
-
-- **Render:** New Web Service → connect this repo → Runtime: Node →
-  Build Command: *(leave empty)* → Start Command: `node server.js`
-- **Railway / Fly.io / VPS:** same start command, set `PORT` if required by the platform.
-
-## Project structure
-
+```bash
+npm run generate
+npm run static
+git add -A && git commit -m "update data" && git push
 ```
-server.js                  # HTTP server (built-ins only)
+
+والنسخة اللي شغالة بـ Node (`server.js`) تنفع تتنشر على أي خدمة استضافة
+تدعم Node؛ أمر التشغيل هو `node server.js` ووقت البناء فاضي.
+
+## بنية المشروع
+
+```text
+server.js                  كود الـAPI (Node.js فقط، بدون مكتبات)
 data/
-  seed.json                # surah id/name/ayahs/type (source of truth)
-  surahs.json              # generated: seed + audio URLs (served by the API)
+  seed.json                أسماء السور وعدد الآيات ونوعها
+  surahs.json              البيانات النهائية مع روابط الصوت
 scripts/
-  generate-data.js         # seed.json -> surahs.json
+  generate-data.js         يبني surahs.json من seed.json
+  generate-static.js       يبني نسخة GitHub Pages في docs/
 ```
 
-## Credits
-
-Recitations are streamed from [Way2Quran](https://way2quran.com/ar/reciters/al-shahat-muhammad-anwar)
-and the Internet Archive item `way2sona_20151219_2128`. Recording rights belong to their owners.
+حقوق التسجيلات لأصحابها. الصوت مستضاف عند Way2Quran وInternet Archive.
