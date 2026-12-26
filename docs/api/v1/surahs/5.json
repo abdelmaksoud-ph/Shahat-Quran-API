@@ -1,0 +1,15 @@
+{
+  "surah": {
+    "id": 5,
+    "name": "المائدة",
+    "ayahs": 120,
+    "type": "مدنية",
+    "audio": {
+      "primary": "https://media.way2quran.com/al-shahat-muhammad-anwar/hafs-an-asim/005.mp3",
+      "fallbacks": [
+        "https://ia800605.us.archive.org/14/items/way2sona_20151219_2128/005.mp3",
+        "https://archive.org/download/way2sona_20151219_2128/005.mp3"
+      ]
+    }
+  }
+}

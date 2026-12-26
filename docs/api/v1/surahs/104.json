@@ -1,0 +1,15 @@
+{
+  "surah": {
+    "id": 104,
+    "name": "الهمزة",
+    "ayahs": 9,
+    "type": "مكية",
+    "audio": {
+      "primary": "https://media.way2quran.com/al-shahat-muhammad-anwar/hafs-an-asim/104.mp3",
+      "fallbacks": [
+        "https://ia800605.us.archive.org/14/items/way2sona_20151219_2128/104.mp3",
+        "https://archive.org/download/way2sona_20151219_2128/104.mp3"
+      ]
+    }
+  }
+}

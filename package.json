@@ -8,6 +8,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "generate": "node scripts/generate-data.js",
+    "static": "node scripts/generate-static.js",
     "check": "node --check server.js && node --check scripts/generate-data.js"
   },
   "engines": {

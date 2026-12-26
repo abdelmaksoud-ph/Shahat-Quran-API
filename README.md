@@ -66,7 +66,23 @@ curl http://localhost:3000/api/v1/surahs/1
 { "error": "Surah not found: 115 (valid range 1-114)" }
 ```
 
-## Deploy (free)
+## Deploy on GitHub Pages (live, free)
+
+A static mirror of this API is deployed with GitHub Pages from the `docs/` folder:
+
+**Base URL:** https://abdelmaksoud-ph.github.io/Shahat-Quran-API/
+
+| URL | Mirrors |
+|---|---|
+| `/api/v1/index.json` | `GET /api/v1` |
+| `/api/v1/reciter.json` | `GET /api/v1/reciter` |
+| `/api/v1/surahs.json` | `GET /api/v1/surahs` |
+| `/api/v1/surahs/<id>.json` | `GET /api/v1/surahs/:id` |
+| `/api/v1/surahs/<id>-audio.html` | `GET /api/v1/surahs/:id/audio` (redirect page) |
+
+Regenerate + redeploy: run `npm run generate && npm run static`, then commit & push — Pages rebuilds automatically.
+
+## Deploy the Node server (optional)
 
 Any Node host works — no build step, no dependencies:
 

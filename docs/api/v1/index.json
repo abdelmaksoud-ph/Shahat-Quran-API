@@ -1,0 +1,18 @@
+{
+  "name": "Shahat Quran API",
+  "version": "1.0.0",
+  "description": "Quran recitations of Sheikh Al-Shahat Muhammad Anwar (Hafs an Asim) — static GitHub Pages mirror of the Node API",
+  "reciter": {
+    "nameAr": "الشحات محمد أنور",
+    "nameEn": "Al-Shahat Muhammad Anwar",
+    "rewaya": "حفص عن عاصم",
+    "country": "مصر",
+    "totalSurahs": 114
+  },
+  "endpoints": {
+    "reciter": "api/v1/reciter.json",
+    "surahs": "api/v1/surahs.json",
+    "surah": "api/v1/surahs/<id>.json",
+    "audioRedirect": "api/v1/surahs/<id>-audio.html"
+  }
+}
