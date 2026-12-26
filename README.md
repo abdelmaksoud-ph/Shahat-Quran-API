@@ -107,5 +107,3 @@ scripts/
   generate-data.js         يبني surahs.json من seed.json
   generate-static.js       يبني نسخة GitHub Pages في docs/
 ```
-
-حقوق التسجيلات لأصحابها. الصوت مستضاف عند Way2Quran وInternet Archive.
